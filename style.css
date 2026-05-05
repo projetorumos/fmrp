@@ -1,0 +1,978 @@
+/* =========================================
+   IMPORTAÇÃO DE FONTES (Google Fonts)
+========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;500;600;700&family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+/* =========================================
+   RESET BÁSICO E SEGURANÇA
+========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Source Serif Pro', serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  display: block; 
+  overflow-x: hidden; 
+  scroll-behavior: smooth;
+  background-color: #ffffff; 
+}
+
+/* =========================================
+   TÍTULOS E TEXTOS GERAIS (PALETA DE CORES)
+========================================= */
+h1, h2 {
+  font-family: 'Cormorant SC', serif;
+  color: #00321F; /* Verde Escuro */
+}
+
+h3, h4 {
+  font-family: 'Cormorant SC', serif;
+  color: #00321F; /* Verde Escuro */
+}
+
+p, span, li, label {
+  color: #436D46; /* Verde Médio */
+}
+
+/* Força os ícones SVG do HTML a usarem o Verde Escuro por padrão */
+.valor-item svg, .card svg {
+  stroke: #00321F !important;
+}
+
+/* =========================================
+   HEADER & LOGO
+========================================= */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-img {
+  width: 50px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-text h1 {
+  margin: 0;
+  font-size: 2.2rem; 
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1;
+  padding-bottom: 5px; 
+}
+
+.logo-text span {
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #00321F; 
+  letter-spacing: 1.5px;
+  font-family: 'Cormorant SC', serif;
+}
+
+/* A mágica da linha antes do FMRP USP */
+.logo-text span::before {
+  content: "";
+  flex-grow: 1; 
+  height: 1px;
+  background-color: #00321F; 
+  opacity: 0.6; 
+  min-width: 30px; 
+}
+
+.nav-menu ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 40px;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: #00321F;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: #436D46;
+}
+
+.btn-saiba-mais {
+  background-color: #436D46;
+  color: #ffffff;
+  padding: 10px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.btn-saiba-mais:hover {
+  background-color: #00321F;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.menu-toggle .bar {
+  width: 25px;
+  height: 3px;
+  background-color: #00321F;
+  transition: 0.3s;
+}
+
+/* =========================================
+   SEÇÃO HERO (Início)
+========================================= */
+.hero {
+  background-image: linear-gradient(rgba(0, 50, 31, 0.6), rgba(0, 50, 31, 0.6)), url('images/hero.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 100vh;
+  min-height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-content h1, 
+.hero-content h2, 
+.hero-content p {
+  color: #ffffff; 
+}
+
+.hero-content h1 {
+  font-size: 4.5rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin: 0 0 10px 0;
+}
+
+.hero-content h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+  letter-spacing: 1px;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin: 0 0 30px 0;
+  max-width: 650px;
+}
+
+.btn-hero {
+  background-color: #436D46;
+  color: #ffffff;
+  padding: 14px 32px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-hero:hover {
+  background-color: #00321F;
+  transform: scale(1.05);
+}
+
+/* =========================================
+   SEÇÃO QUEM SOMOS
+========================================= */
+.quem-somos {
+  background-color: #ffffff;
+  padding: 80px 5%;
+  width: 100%;
+}
+
+.quem-somos-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.quem-somos-text {
+  flex: 1;
+}
+
+.quem-somos-text h2 {
+  font-size: 2.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.quem-somos-text p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.valores {
+  display: flex;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.valor-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  font-size: 1.15rem;
+}
+
+.quem-somos-image {
+  flex: 1;
+}
+
+.quem-somos-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+/* =========================================
+   SEÇÃO O QUE É UMA EXPEDIÇÃO
+========================================= */
+.expedicoes {
+  background-color: #F9F8F5; /* Creme */
+  padding: 80px 5%;
+  width: 100%;
+}
+
+.expedicoes-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.expedicoes-header h2 {
+  font-size: 2.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.linha-decorativa {
+  width: 60px;
+  height: 3px;
+  background-color: #436D46; 
+  margin: 0 auto;
+}
+
+.expedicoes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 40px 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.card:hover {
+  transform: translateY(-5px); 
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.card svg {
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.card p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* =========================================
+   SEÇÃO OS 3 NÍVEIS DE EXPEDIÇÃO
+========================================= */
+.niveis {
+  background-color: #ffffff; 
+  padding: 80px 5%;
+  width: 100%;
+}
+
+.niveis-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.niveis-header h2 {
+  font-size: 2.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.niveis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nivel-card {
+  background-color: #ffffff;
+  padding: 40px 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  border: 2px solid transparent; 
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 0.3s ease;
+}
+
+.nivel-card:hover {
+  transform: translateY(-5px);
+}
+
+.nivel-card.highlight {
+  border-color: #436D46; 
+}
+
+.badge {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.badge-1 {
+  background-color: #F9F8F5; 
+  color: #00321F;
+}
+
+.badge-2 {
+  background-color: #436D46; 
+  color: #ffffff;
+}
+
+.badge-3 {
+  background-color: #00321F; 
+  color: #ffffff;
+}
+
+.nivel-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.nivel-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.nivel-card li {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  position: relative;
+  padding-left: 15px; 
+}
+
+.nivel-card li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+/* =========================================
+   SEÇÃO MARCOS JÁ CONQUISTADOS
+========================================= */
+.marcos {
+  background-color: #F9F8F5; 
+  padding: 80px 5%;
+  width: 100%;
+}
+
+.marcos-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.marcos-header h2 {
+  font-size: 2.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.marcos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.marco-card {
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: transform 0.3s ease;
+}
+
+.marco-card:hover {
+  transform: translateY(-5px);
+}
+
+.marco-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.marco-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.marco-info h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.marco-info p {
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+/* =========================================
+   SEÇÃO 1ª EXPEDIÇÃO 2026
+========================================= */
+.expedicao-2026 {
+  background-color: #ffffff;
+  padding: 80px 5%;
+  width: 100%;
+}
+
+.expedicao-2026-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.expedicao-2026-image {
+  flex: 1;
+}
+
+.expedicao-2026-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.expedicao-2026-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.expedicao-2026-text h2 {
+  font-size: 2.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.expedicao-2026-text p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.expedicao-2026-text h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.expedicao-2026-text ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.expedicao-2026-text li {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.expedicao-2026-text li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+}
+
+.btn-expedicao {
+  background-color: #436D46;
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: background-color 0.3s ease;
+  display: inline-block;
+}
+
+.btn-expedicao:hover {
+  background-color: #00321F;
+}
+
+/* =========================================
+   SEÇÃO ENTRE EM CONTATO
+========================================= */
+.contato {
+  background-color: #F9F8F5; 
+  padding: 80px 5%;
+  width: 100%;
+}
+
+.contato-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.contato-header h2 {
+  font-size: 2.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.contato-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 50px;
+  justify-content: space-between;
+}
+
+.contato-info {
+  flex: 1;
+}
+
+.contato-info h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 30px;
+}
+
+.info-bloco {
+  margin-bottom: 25px;
+}
+
+.info-bloco h4 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.info-bloco p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.info-bloco p span {
+  color: #666666;
+}
+
+.contato-form {
+  flex: 1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #dcd8d1;
+  border-radius: 6px;
+  background-color: transparent;
+  font-size: 1.05rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #436D46;
+}
+
+.btn-enviar {
+  width: 100%;
+  background-color: #436D46;
+  color: #ffffff;
+  padding: 15px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-enviar:hover {
+  background-color: #00321F;
+}
+
+/* =========================================
+   LINKS COM ÍCONES (INSTAGRAM E FOOTER)
+========================================= */
+.link-contato {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none !important; 
+  transition: color 0.3s ease;
+  font-weight: 600;
+}
+
+.link-contato span {
+  color: inherit; 
+}
+
+.info-bloco .link-contato {
+  color: #436D46;
+  font-size: 1.1rem;
+}
+
+.info-bloco .link-contato svg {
+  stroke: #436D46 !important;
+  transition: stroke 0.3s ease;
+}
+
+.info-bloco .link-contato:hover {
+  color: #00321F; 
+}
+
+.info-bloco .link-contato:hover svg {
+  stroke: #00321F !important;
+}
+
+.footer-contato .link-contato {
+  color: #F9F8F5;
+  font-weight: normal;
+}
+
+.footer-contato .link-contato svg {
+  stroke: #F9F8F5 !important;
+}
+
+.footer-contato .link-contato:hover {
+  color: #ffffff;
+}
+
+.footer-contato .link-contato:hover svg {
+  stroke: #ffffff !important;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+.footer {
+  background-color: #00321F; 
+  padding: 60px 5%;
+  width: 100%;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr; 
+  gap: 50px;
+}
+
+.footer h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  color: #ffffff; 
+}
+
+.footer p, 
+.footer-links a, 
+.footer-contato li, 
+.footer-contato span {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #F9F8F5; 
+}
+
+.footer-links ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.footer-contato ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.footer-contato li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-contato svg {
+  min-width: 20px; 
+}
+
+
+/* =========================================
+   RESPONSIVIDADE (Telas menores)
+========================================= */
+@media (max-width: 992px) {
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .nav-menu.active {
+    display: flex;
+    padding: 20px 0;
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .btn-saiba-mais {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .quem-somos-container,
+  .expedicao-2026-container,
+  .contato-container {
+    flex-direction: column;
+    gap: 40px;
+  }
+  
+  .quem-somos-container,
+  .expedicao-2026-container {
+    text-align: center;
+  }
+
+  .valores {
+    justify-content: center;
+  }
+  
+  .expedicao-2026-text {
+    align-items: center;
+  }
+  
+  .expedicao-2026-text ul {
+    text-align: left;
+    display: inline-block;
+  }
+
+  .marcos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .footer-sobre {
+    grid-column: 1 / -1;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+  
+  .hero-content h2 {
+    font-size: 1.3rem;
+  }
+  
+  .hero-content p {
+    font-size: 1.05rem;
+  }
+
+  .quem-somos, 
+  .expedicoes, 
+  .niveis, 
+  .marcos, 
+  .expedicao-2026,
+  .contato,
+  .footer {
+    padding: 50px 5%;
+  }
+
+  .quem-somos-text h2, 
+  .expedicoes-header h2, 
+  .niveis-header h2, 
+  .marcos-header h2,
+  .expedicao-2026-text h2,
+  .contato-header h2 {
+    font-size: 2.2rem;
+  }
+
+  .quem-somos-text p,
+  .expedicao-2026-text p {
+    font-size: 1.05rem;
+  }
+  
+  .valores {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .card, .nivel-card {
+    padding: 30px 20px;
+  }
+
+  .marcos-grid,
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-container {
+    gap: 40px;
+  }
+}
